@@ -81,12 +81,20 @@ def all_clear():
     operator = None
 
 def remove_zero_decimal(num):
+    if not math.isfinite(num):
+        return "Error"
     if num % 1 == 0:
         return str(int(num))
     return str(num)
 
 def button_click(value):
     global right_symbols, top_symbols, A, B, operator
+
+    # An invalid result is not a number. Start fresh only on numeric input.
+    if label["text"] == "Error":
+        all_clear()
+        if value not in "0123456789." and value != "AC":
+            return
 
     if value in right_symbols:
         if value == "=":
