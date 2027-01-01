@@ -46,6 +46,13 @@ class CalculatorTests(unittest.TestCase):
         self.assertEqual(self.state["remove_zero_decimal"](float("inf")), "Error")
         self.assertEqual(self.state["remove_zero_decimal"](float("nan")), "Error")
 
+    def test_clear_entry_preserves_pending_operator(self):
+        self.assertEqual(self.press("8", "+", "2", "C", "3", "="), "11")
+
+    def test_clear_entry_recovers_from_error(self):
+        self.assertEqual(self.press("8", "/", "0", "="), "Error")
+        self.assertEqual(self.press("C"), "0")
+
     def test_clear_recovers_from_error(self):
         self.assertEqual(self.press("1", "/", "0", "="), "Error")
         self.assertEqual(self.press("AC"), "0")

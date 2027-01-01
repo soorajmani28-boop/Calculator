@@ -7,7 +7,8 @@ button_values = [
     ["7", "8", "9", "*"],
     ["4", "5", "6", "-"],
     ["1", "2", "3", "+"],
-    ["0", ".", "√", "=", "C"]
+    ["0", ".", "√", "="],
+    ["C"]
 ]
 
 right_symbols = ["/", "*", "-", "+", "="]
@@ -54,8 +55,7 @@ def fit_display():
             else:
                 label["text"] = "Error"
 for row in range(row_count):
-    for column in range(column_count):
-        value = button_values[row][column]
+    for column, value in enumerate(button_values[row]):
         button = tkinter.Button(frame, text=value, font=("Arial", 30),
                                 width=column_count-1, height=1,
                                 command=lambda value=value: button_click(value))
@@ -66,7 +66,10 @@ for row in range(row_count):
         else:
             button.configure(bg=color_dark_grey, fg=color_white)
 
-        button.grid(row=row+1, column=column)
+        if value == "C":
+            button.grid(row=row+1, column=0, columnspan=column_count, sticky="ew")
+        else:
+            button.grid(row=row+1, column=column)
 
 frame.pack(expand=True, fill="both")
 
@@ -89,6 +92,14 @@ def remove_zero_decimal(num):
 
 def button_click(value):
     global right_symbols, top_symbols, A, B, operator
+
+    if value == "C":
+        if label["text"] == "Error":
+            all_clear()
+        B = None
+        label["text"] = "0"
+        fit_display()
+        return
 
     # An invalid result is not a number. Start fresh only on numeric input.
     if label["text"] == "Error":
